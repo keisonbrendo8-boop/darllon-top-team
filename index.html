@@ -235,7 +235,7 @@ async function shareReceipt(r){
  }catch(err){
   if(err&&err.name==='AbortError')return;
   console.error('Falha ao compartilhar recibo PDF:',err);
-  alert('Não foi possível compartilhar o PDF neste momento. Tente novamente ou use “Imprimir / salvar PDF”.');
+  alert('Não foi possível compartilhar o PDF neste momento. Tente novamente.');
  }
 }
 function remind(s){let msg=`Olá, ${s.name}! Tudo bem? Passando para lembrar que a mensalidade da ${state.academy} no valor de ${money(s.fee)} vence no dia ${s.due}. Qualquer dúvida, estou à disposição. Oss!`;let url='https://wa.me/'+(s.phone||'')+'?text='+encodeURIComponent(msg);if(s.phone)window.open(url,'_blank');else{modal(`<button class="close" onclick="closeModal()">✕</button><h3>Lembrete preparado</h3><p class="muted">Cadastre o WhatsApp do aluno na ficha para abrir a conversa diretamente.</p><textarea>${msg}</textarea><button class="btn" onclick="navigator.clipboard?.writeText(this.previousElementSibling.value);toast('Mensagem copiada.')">Copiar mensagem</button>`)}}
