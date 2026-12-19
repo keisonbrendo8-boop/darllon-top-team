@@ -1,7 +1,15 @@
 {
   "name": "withered-credit-5f16",
-  "compatibility_date": "2026-12-17",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-19",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "darllon_top_team",
+    "database_id": "PREENCHER_COM_ID_DO_D1"
+  }]
 }
