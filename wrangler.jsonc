@@ -5,11 +5,24 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
-  "d1_databases": [{
-    "binding": "DB",
-    "database_name": "darllon_top_team",
-    "database_id": "557ab7cb-53ff-4101-a460-21b9e2c9014a"
-  }]
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "darllon_top_team",
+      "database_id": "557ab7cb-53ff-4101-a460-21b9e2c9014a"
+    }
+  ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "darllon_top_team",
+        "database_id": "557ab7cb-53ff-4101-a460-21b9e2c9014a"
+      }
+    ]
+  }
 }
