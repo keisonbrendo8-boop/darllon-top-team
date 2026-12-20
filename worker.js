@@ -55,8 +55,12 @@ async function handle(request,env) {
     const username=String(body?.username||"").trim().toLowerCase();
     const password=String(body?.password||"");
     let role=null;
-    if(username==="proprietario" && env.OWNER_PASSWORD && password===env.OWNER_PASSWORD)role="owner";
-    if(username==="administradora" && env.ADMIN_PASSWORD && password===env.ADMIN_PASSWORD)role="admin";
+    if(username==="proprietario" && !env.OWNER_PASSWORD)
+      return json({error:"Configuração do acesso Professor ausente no ambiente Preview."},503);
+    if(username==="administradora" && !env.ADMIN_PASSWORD)
+      return json({error:"Configuração do acesso Administradora ausente no ambiente Preview."},503);
+    if(username==="proprietario" && password===env.OWNER_PASSWORD)role="owner";
+    if(username==="administradora" && password===env.ADMIN_PASSWORD)role="admin";
     if(!role)return json({error:"Usuário ou senha inválidos."},401);
     const token=randomToken(),now=Math.floor(Date.now()/1000);
     await env.DB.prepare("INSERT INTO sessions(token_hash,role,expires_at,created_at) VALUES(?,?,?,?)")
