@@ -1,4 +1,4 @@
-const CACHE='darllon-top-team-v17';
+const CACHE='darllon-top-team-v18';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
