@@ -1,0 +1,20 @@
+# Keep dependencies and server/configuration files out of public static assets.
+node_modules
+/node_modules
+node_modules/**
+**/node_modules
+**/node_modules/**
+.git/
+.wrangler/
+.dev.vars*
+.env*
+worker.js
+wrangler.jsonc
+schema.sql
+package.json
+README.md
+.gitignore
+bun.lock
+bun.lockb
+package-lock.json
+pnpm-lock.yaml
