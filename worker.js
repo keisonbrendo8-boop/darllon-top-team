@@ -1,6 +1,22 @@
 const COOKIE = "dtt_session";
 const SESSION_SECONDS = 60 * 60 * 12;
 const MAX_STATE_BYTES = 1800000;
+let schemaPromise = null;
+async function ensureSchema(env) {
+  if (!schemaPromise) {
+    schemaPromise = (async () => {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS app_state (id INTEGER PRIMARY KEY CHECK (id = 1), payload TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, updated_at INTEGER NOT NULL)").run();
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, role TEXT NOT NULL CHECK (role IN ('owner', 'admin')), expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)").run();
+      await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions(expires_at)").run();
+    })();
+  }
+  try {
+    await schemaPromise;
+  } catch (error) {
+    schemaPromise = null;
+    throw error;
+  }
+}
 function json(data,status=200,headers={}) {
   return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
 }
@@ -49,6 +65,7 @@ async function adminCanUpdate(env,nextState) {
 async function handle(request,env) {
   const url=new URL(request.url);
   if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(request);
+  await ensureSchema(env);
   if(url.pathname==="/api/login" && request.method==="POST") {
     if(!validOrigin(request))return json({error:"Origem não autorizada."},403);
     const body=await request.json().catch(()=>null);
